@@ -4,7 +4,7 @@ interface SpriteSheet {
   url: string;
   width: number;
   height: number;
-  icons: Record<string, number[]>;
+  icons: Record<string, number[] | undefined>;
 }
 
 export interface SpriteStyle {
@@ -14,16 +14,15 @@ export interface SpriteStyle {
   aspectRatio: string;
 }
 
-const SHEETS: Record<string, SpriteSheet> = spriteMap;
+const SHEETS: Record<string, SpriteSheet[]> = spriteMap;
 
 export function getSpriteStyle(folder: string, icon: string): SpriteStyle | null {
-  const sheet = SHEETS[folder];
-  const rect = sheet?.icons[icon];
-  if (!rect) {
+  const sheet = SHEETS[folder]?.find(s => icon in s.icons);
+  if (!sheet) {
     return null;
   }
 
-  const [x, y, width, height] = rect;
+  const [x, y, width, height] = sheet.icons[icon]!;
   // Percentages keep the crop correct at any displayed size.
   const offset = (start: number, size: number, total: number) =>
     total === size ? 0 : (start / (total - size)) * 100;

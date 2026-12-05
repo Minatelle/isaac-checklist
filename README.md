@@ -28,7 +28,8 @@ For Steam sync locally, use `npm run dev:vercel` (needs Steam API env vars on Ve
 |---------|-------------|
 | `npm start` | Run the Angular app (`ng serve`) |
 | `npm run dev:vercel` | Run Angular + Steam API routes via `vercel dev` |
-| `npm run build` | Production build |
+| `npm run build` | Production build (regenerates the icon sprites first) |
+| `npm run sprites` | Rebuild icon sprites after changing `src/icons` (needed for `npm start`) |
 | `npm test` | Run unit tests |
 | `npm run test:coverage` | Run tests with coverage report |
 

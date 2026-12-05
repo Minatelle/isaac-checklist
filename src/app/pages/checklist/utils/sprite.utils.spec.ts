@@ -10,7 +10,7 @@ import { getSpriteStyle } from './sprite.utils';
 
 describe('sprite.utils', () => {
   it('crops an icon out of its sheet', () => {
-    const sheet = spriteMap.marks;
+    const [sheet] = spriteMap.marks;
     const [name, [x, y, width, height]] = Object.entries(sheet.icons)[1];
     const style = getSpriteStyle('marks', name)!;
     const [px, py] = style.position.split(' ').map(parseFloat);
@@ -26,10 +26,22 @@ describe('sprite.utils', () => {
   });
 
   it('has every icon on disk in the map (run `npm run sprites` if this fails)', () => {
-    for (const folder of readdirSync('src/assets/icons')) {
-      const onDisk = readdirSync(`src/assets/icons/${folder}`).map(f => f.replace('.webp', ''));
-      const mapped = Object.keys(spriteMap[folder as keyof typeof spriteMap].icons);
+    const folders = readdirSync('src/icons', { withFileTypes: true }).filter(e => e.isDirectory());
+    for (const { name: folder } of folders) {
+      const onDisk = readdirSync(`src/icons/${folder}`)
+        .filter(f => f.endsWith('.webp'))
+        .map(f => f.replace('.webp', ''));
+      const mapped = spriteMap[folder as keyof typeof spriteMap].flatMap(s => Object.keys(s.icons));
       expect(mapped.sort()).toEqual(onDisk.sort());
+    }
+  });
+
+  it('serves each tab from a single achievement sheet', () => {
+    for (const data of [regularData, taintedData, challengesData] as ChecklistData[]) {
+      const sheets = data.achievements.flatMap(a =>
+        a.unlocks.filter(u => u.icon).map(u => getSpriteStyle('achievements', u.icon!)!.image)
+      );
+      expect(new Set(sheets).size).toBe(1);
     }
   });
 

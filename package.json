@@ -10,7 +10,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "sprites": "node scripts/build-sprites.mjs"
+    "sprites": "node scripts/build-sprites.mjs",
+    "prebuild": "npm run sprites"
   },
   "private": true,
   "dependencies": {
