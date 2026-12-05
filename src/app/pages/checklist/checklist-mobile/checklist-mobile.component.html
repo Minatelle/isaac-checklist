@@ -23,7 +23,7 @@
     @if (selectedCharacter().icon; as icon) {
       <img
         class="character-nav__icon"
-        [src]="icon | imagePath:'characters'"
+        [appSprite]="icon" folder="characters"
         width="32"
         height="32"
         [alt]="selectedCharacter().name"
@@ -85,7 +85,7 @@
         >
           @if (character.icon; as icon) {
             <img
-              [src]="icon | imagePath:'characters'"
+              [appSprite]="icon" folder="characters"
               width="36"
               height="36"
               [alt]="character.name"
@@ -114,14 +114,14 @@
       @if (!store.isChallenges()) {
         <div class="achievement-row__marks">
           <img
-            [src]="achievement.icon.normal | imagePath:'marks'"
+            [appSprite]="achievement.icon.normal" folder="marks"
             width="40"
             height="40"
             [alt]="achievement.name + ' completion mark'"
           />
           @if (achievement.icon.hard) {
             <img
-              [src]="achievement.icon.hard | imagePath:'marks'"
+              [appSprite]="achievement.icon.hard" folder="marks"
               width="40"
               height="40"
               [alt]="achievement.name + ' hard mode completion mark'"
@@ -142,7 +142,7 @@
             @if (dlcBadge) {
               <img
                 class="achievement-row__dlc"
-                [src]="dlcBadge | imagePath:'dlc'"
+                [appSprite]="dlcBadge" folder="dlc"
                 height="12"
                 [alt]="getChallengeDlcLabel(dlc)"
               />
@@ -170,7 +170,7 @@
             @if (unlock.tier != null) {
               <img
                 class="achievement-row__tier"
-                [src]="unlock.tier.toString() | imagePath:'quality'"
+                [appSprite]="unlock.tier.toString()" folder="quality"
                 width="16"
                 height="16"
                 [alt]="'Quality tier ' + unlock.tier"
@@ -179,7 +179,7 @@
             @if (unlock.icon) {
               <img
                 class="achievement-row__unlock-icon"
-                [src]="unlock.icon | imagePath:'achievements'"
+                [appSprite]="unlock.icon" folder="achievements"
                 width="52"
                 height="52"
                 [alt]="unlock.name"

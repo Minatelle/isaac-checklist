@@ -1,7 +1,6 @@
 import {
   buildCharacterUnlockCells,
   buildEmptyCellIndices,
-  buildImagePath,
   buildUnlockAriaLabel,
   countAchievedUnlocks,
   countCharacterUnlockProgress,
@@ -34,10 +33,6 @@ describe('checklist.utils', () => {
       ]
     }
   ] as const;
-
-  it('builds image asset paths', () => {
-    expect(buildImagePath('marks', 'Platinum_God')).toBe('/assets/icons/marks/Platinum_God.webp');
-  });
 
   it('formats boss names on one line', () => {
     expect(formatBossList(["Mom's Heart", 'It Lives!'])).toBe("Mom's Heart · It Lives!");

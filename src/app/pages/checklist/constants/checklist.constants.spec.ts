@@ -1,6 +1,5 @@
 import {
   CHECKLIST_MODES,
-  ICON_BASE_PATH,
   MOBILE_BREAKPOINT,
   STEAM_CONNECTED_STORAGE_KEY,
   STEAM_TOAST_MS,
@@ -29,10 +28,6 @@ describe('checklist.constants', () => {
   it('defines tainted row layout values', () => {
     expect(TAINTED_FULL_ROW_INDICES).toEqual([0, 8, 13]);
     expect(TAINTED_ROW_SPANS).toEqual({ 1: 4, 6: 2 });
-  });
-
-  it('defines the icon base path', () => {
-    expect(ICON_BASE_PATH).toBe('/assets/icons');
   });
 
   it('defines the mobile breakpoint', () => {
