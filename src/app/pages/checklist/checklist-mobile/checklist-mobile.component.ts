@@ -12,7 +12,7 @@ import { NgTemplateOutlet } from '@angular/common';
 
 import { ROW_PULSE_MS } from '../constants/checklist.constants';
 import { Unlock } from '../models/checklist.model';
-import { ImagePathPipe } from '../pipes/image-path.pipe';
+import { SpriteDirective } from '../directives/sprite.directive';
 import { ChecklistStore } from '../services/checklist.store';
 import { LayoutService } from '../services/layout.service';
 import {
@@ -31,7 +31,7 @@ type SlideDirection = 'next' | 'prev';
 
 @Component({
   selector: 'app-checklist-mobile',
-  imports: [ImagePathPipe, NgTemplateOutlet],
+  imports: [SpriteDirective, NgTemplateOutlet],
   templateUrl: './checklist-mobile.component.html',
   styleUrls: [
     './checklist-mobile.component.scss',

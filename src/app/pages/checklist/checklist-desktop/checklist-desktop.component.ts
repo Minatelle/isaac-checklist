@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 
-import { ImagePathPipe } from '../pipes/image-path.pipe';
+import { SpriteDirective } from '../directives/sprite.directive';
 import { ChecklistStore } from '../services/checklist.store';
 import {
   buildEmptyCellIndices,
@@ -16,7 +16,7 @@ import {
 
 @Component({
   selector: 'app-checklist-desktop',
-  imports: [ImagePathPipe],
+  imports: [SpriteDirective],
   templateUrl: './checklist-desktop.component.html',
   styleUrl: './checklist-desktop.component.scss'
 })

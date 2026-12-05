@@ -1,13 +1,8 @@
 import {
-  ICON_BASE_PATH,
   TAINTED_FULL_ROW_INDICES,
   TAINTED_ROW_SPANS
 } from '../constants/checklist.constants';
 import { Achievement, Unlock } from '../models/checklist.model';
-
-export function buildImagePath(folder: string, icon: string): string {
-  return `${ICON_BASE_PATH}/${folder}/${icon}.webp`;
-}
 
 export function formatBossList(bosses: readonly string[]): string {
   return bosses.join(' · ');

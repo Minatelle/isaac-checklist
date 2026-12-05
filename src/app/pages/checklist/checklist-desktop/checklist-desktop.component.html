@@ -23,7 +23,7 @@
           @if (dlcBadge) {
             <img
               class="challenge-card__dlc"
-              [src]="dlcBadge | imagePath:'dlc'"
+              [appSprite]="dlcBadge" folder="dlc"
               height="14"
               [alt]="getChallengeDlcLabel(dlc)"
             />
@@ -33,7 +33,7 @@
               @if (unlock.tier != null) {
                 <img
                   class="challenge-card__tier"
-                  [src]="unlock.tier.toString() | imagePath:'quality'"
+                  [appSprite]="unlock.tier.toString()" folder="quality"
                   width="18"
                   height="18"
                   [alt]="'Quality tier ' + unlock.tier"
@@ -41,7 +41,7 @@
               }
               <img
                 class="challenge-card__icon"
-                [src]="unlock.icon | imagePath:'achievements'"
+                [appSprite]="unlock.icon" folder="achievements"
                 width="48"
                 height="48"
                 [alt]="unlock.name"
@@ -68,7 +68,7 @@
             <th>
               @if (character.icon) {
                 <img
-                  [src]="character.icon | imagePath:'characters'"
+                  [appSprite]="character.icon" folder="characters"
                   width="20"
                   height="20"
                   [alt]="character.name"
@@ -87,7 +87,7 @@
             @if (achievement.icon.hard) {
               <td class="completion-mark">
                 <img
-                  [src]="achievement.icon.normal | imagePath:'marks'"
+                  [appSprite]="achievement.icon.normal" folder="marks"
                   width="50"
                   height="50"
                   [alt]="achievement.name + ' completion mark'"
@@ -95,7 +95,7 @@
               </td>
               <td class="completion-mark">
                 <img
-                  [src]="achievement.icon.hard | imagePath:'marks'"
+                  [appSprite]="achievement.icon.hard" folder="marks"
                   width="50"
                   height="50"
                   [alt]="achievement.name + ' hard mode completion mark'"
@@ -104,7 +104,7 @@
             } @else {
               <td class="completion-mark" colspan="2">
                 <img
-                  [src]="achievement.icon.normal | imagePath:'marks'"
+                  [appSprite]="achievement.icon.normal" folder="marks"
                   width="50"
                   height="50"
                   [alt]="achievement.name + ' completion mark'"
@@ -128,7 +128,7 @@
                     @if (unlock.tier != null) {
                       <img
                         class="tier"
-                        [src]="unlock.tier.toString() | imagePath:'quality'"
+                        [appSprite]="unlock.tier.toString()" folder="quality"
                         width="18"
                         height="18"
                         [alt]="'Quality tier ' + unlock.tier"
@@ -137,7 +137,7 @@
                     @if (unlock.icon) {
                       <img
                         [class.unlock]="unlock.tier != null"
-                        [src]="unlock.icon | imagePath:'achievements'"
+                        [appSprite]="unlock.icon" folder="achievements"
                         width="45"
                         height="45"
                         [alt]="unlock.name"
